@@ -513,5 +513,5 @@ Every response — success or error — uses this shape:
 
 ## Useful Links
 
-- [Confluence Space](https://nicoflow.atlassian.net/wiki/spaces/NI)
+- [Confluence Space](https://nicoflow.atlassian.net/wiki/spaces/NIC)
 - [Jira Board](https://nicoflow.atlassian.net/jira/software/projects/NIC/boards/2)
