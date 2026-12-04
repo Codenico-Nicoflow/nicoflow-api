@@ -1,24 +1,25 @@
 # Nicoflow SPEC (index)
 
-> **Canonical product, PRD, architecture, and engineering docs live in Confluence space `NI`.**
+> **Product, roadmap and architecture docs live in Confluence space `NIC`** (short, solo-dev pages). Feature status lives on one page: **Features**.
 > This file holds only the code-canonical API contract (§3) and error codes (§4) for offline and skill use.
 > Do not hand-edit §3/§4 here — regenerate from the code after running `contract-check`.
 
 ---
 
-## Product, PRDs & Architecture → Confluence
+## Product & Architecture → Confluence (space NIC)
 
-| Section                                                                                                                 | Confluence link                                                               |
-| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 1. Product Overview (What is Nicoflow, Hierarchy, Plan Tiers, Roadmap)                                                  | [Confluence §1](https://nicoflow.atlassian.net/wiki/spaces/NI/pages/21037057) |
-| 2. Product Requirements / PRDs (E-001 … E-037)                                                                          | [Confluence §2](https://nicoflow.atlassian.net/wiki/spaces/NI/pages/21200935) |
-| 3. Architecture & Technical Design (System, DB Schema, Backend, Frontend, Auth, WS, S3, Billing, Mobile, Design System) | [Confluence §3](https://nicoflow.atlassian.net/wiki/spaces/NI/pages/21037111) |
-| 5. Engineering Operations (Local Dev, CI/CD, Branching, Deployment, Env Vars, Migrations, Testing)                      | [Confluence §5](https://nicoflow.atlassian.net/wiki/spaces/NI/pages/21070021) |
-| 6. Architecture Decision Records (ADR-001 … ADR-006)                                                                    | [Confluence §6](https://nicoflow.atlassian.net/wiki/spaces/NI/pages/21561366) |
-| 7. Sprints (Overview + Sprint 01 … 25)                                                                                  | [Confluence §7](https://nicoflow.atlassian.net/wiki/spaces/NI/pages/21168185) |
+| Page | What it holds |
+| --- | --- |
+| [Vision](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97124353) | Commitment Layer thesis, principles, 6 pillars, "not doing" list |
+| [Features](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97222657) | **Single status source** — Live / Building / Next / Idea / Removing / Dropped, with Jira epics |
+| [Specs](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97255425) | One-page `Spec — <Feature>` children, written only when a feature is Next |
+| [Decisions](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97222707) | One-line decision log |
+| [How I Work](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97091587) | Solo flow, spec template, Definition of Done |
+| [Architecture](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97484807) | Repos, layers, contract, AI, diagram |
+| [Dev Handbook](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97157132) | Local setup, pre-PR checks, git, migrations |
+| [Launch & Ops](https://nicoflow.atlassian.net/wiki/spaces/NIC/pages/97157155) | Environments, Render, cron, Web v1 launch checklist |
 
-> **Confluence space NI** · cloudId `ef5c2411-b64a-429c-a200-17ea853e32ce` · space id `425986`
-> Full page tree with ids: `.claude/skills/spec-sync/references/confluence-map.md`
+> cloudId `ef5c2411-b64a-429c-a200-17ea853e32ce` · space `NIC` (id `79265794`) · home `79265971`. The old `NI` space (per-epic PRDs, sprint pages) is retired.
 
 ---
 
@@ -1187,6 +1188,8 @@ Delete an inbox item.
 ---
 
 ### 3.7 Focus & Time Spread View
+
+> **⛔ Focus is being REMOVED (decided 2026-12-04, Confluence NIC → Decisions).** The `/v1/focus*` routes, `focus_sessions` and `totalFocusSeconds` below describe shipped code that will be deleted. Do not build on them; capacity calibration uses `task_events` (E-060) instead. Time Spread views are unaffected.
 
 These two read-only endpoints derive their lists from the user's `active` tasks **across all projects**; `done`/`cancelled` are excluded at the source. Both read the clock once, server-side (the result is deterministic for a given "now"), so no client date is sent.
 
@@ -2794,7 +2797,7 @@ These are the exact constants defined in `internal/apperror/errors.go` of the Go
 
 ## §10 Internationalization (i18n)
 
-> Code-canonical summary of the i18n architecture. Product rationale and the deferred email-localization epic live in Confluence space `NI`.
+> Code-canonical summary of the i18n architecture. Product rationale and the deferred email-localization epic live in Confluence space `NIC` (Features page).
 
 Nicoflow ships in **English (`en`)**, **Hebrew (`he`)**, and **Russian (`ru`)**. `en` is the source-of-record and the fallback (`fallbackLng: 'en'`). Hebrew is **RTL**.
 
@@ -2823,7 +2826,7 @@ Nicoflow ships in **English (`en`)**, **Hebrew (`he`)**, and **Russian (`ru`)**.
 
 ## §11 Observability & Error Tracking
 
-> Pointer only — product rationale and the full PRD (E-038, Phase 5) live in Confluence §2 (`2.38 PRD: E-038`, page `50462730`) · Jira epic NIC-1441.
+> Pointer only — product rationale and the full PRD (E-038, Phase 5) status on Confluence NIC → Features · Jira epic NIC-1441.
 
 Today = **backend logging only**: `zerolog` → stdout → Render dashboard tail (ephemeral, no alerting), plus `request_id` middleware and `/v1/health`. No error tracking, no frontend observability, no persistent/alertable logs.
 
@@ -2833,7 +2836,7 @@ Today = **backend logging only**: `zerolog` → stdout → Render dashboard tail
 
 ## §12 Accessibility
 
-> Pointer only — full PRD (E-039, Phase 5) lives in Confluence §2 (`2.39 PRD: E-039`, page `50626563`) · Jira epic NIC-1442.
+> Pointer only — full PRD (E-039, Phase 5) status on Confluence NIC → Features · Jira epic NIC-1442.
 
 **Target: WCAG 2.1 AA by Web v1.** Accessibility was never scoped into the design-system/component epics; this epic is a one-time **audit + fix** of shipped components plus a **cross-cutting DoD amendment** (§2.4) so new work stays compliant. Committed: `axe`/`jest-axe` + `@axe-core/playwright` gating covered surfaces at 0 violations in CI; full keyboard operability + visible focus + dialog focus-trap/restore; AA contrast (4.5:1 text / 3:1 UI) on tokens + `ColorField`; `prefers-reduced-motion` honored across Framer Motion; labeled controls + landmarks + live-region; DnD reorder operable by keyboard (dnd-kit `KeyboardSensor` + announcements) with a "Move up / Move down" menu alternative. RTL (he) already done. Deferred: WCAG 2.2 net-new criteria, AAA, native/mobile audit (Phase 6), paid certification/VPAT.
 
@@ -2841,14 +2844,14 @@ Today = **backend logging only**: `zerolog` → stdout → Render dashboard tail
 
 ## §13 Launch-Readiness Epics (Phase 5)
 
-> Pointers only — full PRDs live in Confluence §2. Four epics that make the product legally + operationally shippable, added alongside E-029–032 (Billing · E2E · Web v1).
+> Pointers only — status on Confluence NIC → Features (old per-epic PRDs retired). Four epics that make the product legally + operationally shippable, added alongside E-029–032 (Billing · E2E · Web v1).
 
-| Epic | Jira | Confluence | What |
-| --- | --- | --- | --- |
-| **E-040 Legal & Compliance** | NIC-1443 | 2.40 (`50593797`) | ToS + Privacy + cookie/consent + signup consent; **GDPR** account-delete UX (wires existing `DELETE /v1/users/me` soft-delete) + data-export endpoint. Hard gate on Web v1; consent gates E-041. |
-| **E-041 Product Analytics (PostHog)** | NIC-1444 | 2.41 (`50921473`) | Behavioral event tracking (cross-platform web+mobile+desktop). Typed event taxonomy, funnels (signup→activation, free→Pro), consent-gated, `VITE_POSTHOG_KEY` (absent = no-op). Mobile SDK deferred to E-034+. |
-| **E-042 Help, Support & Static Content** | NIC-1445 | 2.42 (`50823171`) | Help/FAQ, support/contact, onboarding empty-states, marketing/public pages, **SEO/meta/OG** on shareable pages, README polish. |
-| **E-043 Uptime, Logs & Status (Betterstack)** | NIC-1446 | 2.43 (`50692109`) | Render Log Stream → Betterstack Logs (persistent/searchable/alertable), `/v1/health` uptime monitor + alerts, public status page. Infra layer — complements Sentry (E-038), no overlap. |
+| Epic | Jira | What |
+| --- | --- | --- |
+| **E-040 Legal & Compliance** | NIC-1443 | ToS + Privacy + cookie/consent + signup consent; **GDPR** account-delete UX (wires existing `DELETE /v1/users/me` soft-delete) + data-export endpoint. Hard gate on Web v1; consent gates E-041. |
+| **E-041 Product Analytics (PostHog)** | NIC-1444 | Behavioral event tracking (cross-platform web+mobile+desktop). Typed event taxonomy, funnels (signup→activation, free→Pro), consent-gated, `VITE_POSTHOG_KEY` (absent = no-op). Mobile SDK deferred to E-034+. |
+| **E-042 Help, Support & Static Content** | NIC-1445 | Help/FAQ, support/contact, onboarding empty-states, marketing/public pages, **SEO/meta/OG** on shareable pages, README polish. |
+| **E-043 Uptime, Logs & Status (Betterstack)** | NIC-1446 | Render Log Stream → Betterstack Logs (persistent/searchable/alertable), `/v1/health` uptime monitor + alerts, public status page. Infra layer — complements Sentry (E-038), no overlap. |
 
 **Three monitoring layers, no overlap:** Sentry (E-038) = errors · PostHog (E-041) = behavior · Betterstack (E-043) = infra logs/uptime. **Deferred (not now):** PWA/offline (native app covers mobile, Phase 6); error/empty-state polish folds into the E-039 a11y DoD, not a separate epic.
 
@@ -2856,14 +2859,14 @@ Today = **backend logging only**: `zerolog` → stdout → Render dashboard tail
 
 ## §14 Production-Hardening Epics (Phase 5)
 
-> Pointers only — full PRDs in Confluence §2. Five epics that close operational + security gaps before Web v1. Two (⚠️) are launch-blockers to pull earlier.
+> Pointers only — status on Confluence NIC → Features (old per-epic PRDs retired). Five epics that close operational + security gaps before Web v1. Two (⚠️) are launch-blockers to pull earlier.
 
-| Epic | Jira | Confluence | What |
-| --- | --- | --- | --- |
-| **⚠️ E-044 Email Deliverability** | NIC-1447 | 2.44 (`50659337`) | Mailtrap is a **dev sandbox — mail never delivers**. Swap a real ESP (Resend/Postmark) + SPF/DKIM/DMARC. Blocks verify/reset email in prod. |
-| **E-045 Bot & Abuse Defense** | NIC-1448 | 2.45 (`50626587`) | Cloudflare **Turnstile** on register + forgot-password (BE verify). IP rate-limits alone don't stop a distributed bot pool. No-op without a key. |
-| **⚠️ E-046 Backup & DR** | NIC-1449 | 2.46 (`50626609`) | Render free PG **expires + deletes ~30d**. Persistent plan + PITR + a *tested* restore runbook + retention policy. |
-| **E-047 Security Hardening** | NIC-1450 | 2.47 (`50659358`) | Dependabot + Trivy/govulncheck/pnpm-audit + gitleaks in CI + a pre-v1 security review. Lands the deferred vuln-rescan item. |
-| **E-048 Web Performance & Feature Flags** | NIC-1451 | 2.48 (`51019777`) | Lighthouse CI + bundle-size gate + code-split + **PostHog feature flags** (kill-switch/dark-launch) + cache/CDN headers. |
+| Epic | Jira | What |
+| --- | --- | --- |
+| **⚠️ E-044 Email Deliverability** | NIC-1447 | Mailtrap is a **dev sandbox — mail never delivers**. Swap a real ESP (Resend/Postmark) + SPF/DKIM/DMARC. Blocks verify/reset email in prod. |
+| **E-045 Bot & Abuse Defense** | NIC-1448 | Cloudflare **Turnstile** on register + forgot-password (BE verify). IP rate-limits alone don't stop a distributed bot pool. No-op without a key. |
+| **⚠️ E-046 Backup & DR** | NIC-1449 | Render free PG **expires + deletes ~30d**. Persistent plan + PITR + a *tested* restore runbook + retention policy. |
+| **E-047 Security Hardening** | NIC-1450 | Dependabot + Trivy/govulncheck/pnpm-audit + gitleaks in CI + a pre-v1 security review. Lands the deferred vuln-rescan item. |
+| **E-048 Web Performance & Feature Flags** | NIC-1451 | Lighthouse CI + bundle-size gate + code-split + **PostHog feature flags** (kill-switch/dark-launch) + cache/CDN headers. |
 
 **Green (post-launch, documented not built):** admin panel (user lookup / impersonate / moderation) · hard-purge job for soft-deleted accounts (GDPR retention, ties E-040/E-046) · in-app product tour. Revisit once there are real users.
